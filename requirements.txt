@@ -1,0 +1,26 @@
+# Core analysis
+numpy>=1.24
+scipy>=1.10
+scikit-image>=0.21
+pandas>=2.0
+tifffile>=2023.7.10        # reads .lsm and .tif, including LSM metadata
+
+# GUI
+napari>=0.4.18
+pyqt6                      # window toolkit; napari does not install one itself
+magicgui>=0.7
+matplotlib>=3.7
+imageio>=2.31
+
+# Zeiss .czi support. czifile is pure Python and installs everywhere.
+# .lsm files do NOT need this - tifffile reads them.
+czifile>=2019.7.2
+
+# Optional, faster/more robust .czi reader. Left out of the default install
+# because a single failing wheel aborts the whole `pip install -r`, and it
+# is not needed for .lsm at all. Install it on its own if you move to .czi:
+#     pip install pylibCZIrw
+
+# Optional: cell segmentation on a whole-cell / bright-field channel.
+# Not required — the tool falls back to segmenting on the reporter signal.
+# cellpose>=3.0
